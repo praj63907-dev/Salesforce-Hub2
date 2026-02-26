@@ -1,0 +1,22 @@
+<template>
+    <lightning-card title="Account Data using @wire">
+        <template if:true={accounts}>
+            <lightning-datatable
+                key-field="Id"
+                data={accounts}
+                columns={columns}
+                hide-checkbox-column
+                class="slds-m-around_medium">
+            </lightning-datatable>
+        </template>
+
+        <template if:false={accounts}>
+            <p class="slds-p-around_medium">No data to display.</p>
+        </template>
+          <lightning-record-form
+            object-api-name="Contact"
+            layout-type="Full"
+            mode="edit">
+        </lightning-record-form>
+    </lightning-card>
+</template>
